@@ -8,3 +8,5 @@ Imports:
     here
 Suggests: 
     usethis
+URL: https://github.com/EmilieLauridsen/AdvancedR3
+BugReports: https://github.com/EmilieLauridsen/AdvancedR3/issues
