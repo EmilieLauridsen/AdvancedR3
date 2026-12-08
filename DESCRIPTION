@@ -6,3 +6,5 @@ Encoding: UTF-8
 Imports: 
     fs,
     here
+Suggests: 
+    usethis
