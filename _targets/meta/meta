@@ -1,4 +1,4 @@
 name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20787.3981829708s|s55348b|55348|file|local|vector|||0.002||
 cv_risk|stem|f6597f042a6e172f|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5483661914s|s15501b|15501|rds|local|vector|||0.117||
-report|stem|60006cbdcf7d70c6|f78d92d13b7ee80f|2c530c1562a7fbd1|787668912|docs/report.html*docs/report.qmd|t20795.5706437833s|s23949b|23949|file|local|vector|||2.235||
+report|stem|1a931930de4d0ca5|d7efd2c5f7de26c8|271cc37cfaf54476|787668912|docs/report.html*docs/report.qmd|t20795.5857919142s|s24025b|24025|file|local|vector|||1.951||
