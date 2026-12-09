@@ -50,3 +50,11 @@ cv_risk |>
   facet_wrap(vars(name))
 ```
 
+## Results: Counts of binary variables
+```{r}
+#| label: fig-plot-counts
+#| fig-cap: "caption here"
+
+tar_read(plot_counts)
+```
+
