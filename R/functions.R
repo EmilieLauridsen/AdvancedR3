@@ -1,4 +1,3 @@
-
 #' Calculate descriptive statistics of each variable.
 #'
 #' @param data The CV risk dataset.
@@ -25,4 +24,19 @@ create_table_descriptive_stats <- function(data) {
     # Rename the columns so that they will look how you want them to look in
     # the table.
     dplyr::select(Variable = name, `Mean SD` = MeanSD)
+}
+
+
+#' Create plot
+#'
+#' @param data The CV risk dataset
+#'
+#' @returns a plot
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(where(is.logical)) |>
+    tidyr::pivot_longer(everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(vars(name))
 }
