@@ -4,5 +4,6 @@ cv_risk|stem|f6597f042a6e172f|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t207
 table_descriptive_stats|stem|8f11a26443355b31|ccf11ef3a393cfb8|6a6ea871bac8453e|1291134815||t20796.3622449623s|s364b|364|rds|local|vector|||0.081||
 plot_counts|stem|6189d5a01fd60434|e55826817b5e1902|6c26cb55559499ef|1921648811||t20796.4069196348s|s196661b|196661|rds|local|vector|||0.367||
 create_plot_counts|function|437e9826bfe1e044
+fit_model|function|68d56a9c80f51be3
 create_table_descriptive_stats|function|80c4690637ef13d1
-report|stem|d10d06b4fce3b7f8|16668cff52c9e773|638a96797a15ac0f|787668912|docs/report.html*docs/report.qmd|t20796.4091149656s|s27599b|27599|file|local|vector|||2.678||
+report|stem|d10d06b4fce3b7f8|16668cff52c9e773|638a96797a15ac0f|787668912|docs/report.html*docs/report.qmd|t20796.413666259s|s27599b|27599|file|local|vector|||2.678||

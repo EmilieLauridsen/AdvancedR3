@@ -57,14 +57,14 @@ create_plot_counts <- function(data) {
 #' @param model
 #'
 #' @returns model
-fit_model <- function(data,model) {
+fit_model <- function(data, model) {
   subsetted_data <- data |>
     dplyr::select(all.vars(model))
 
   transformed_data <- subsetted_data |>
     mutate(
-      across(where(is.numeric), \(x) as.vector(scale(x))
-      ))
+      across(where(is.numeric), \(x) as.vector(scale(x)))
+    )
 
   fitted_model <- stats::glm(
     formula = model,
@@ -79,3 +79,17 @@ fit_model <- function(data,model) {
     )
 }
 
+
+#' Fit all models to a given data frame
+#'
+#' @param data The data frame to fit the modelt to
+#'
+#' @returns model
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
+}
