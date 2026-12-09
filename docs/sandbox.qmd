@@ -30,14 +30,23 @@ cv_risk |>
 ```{r}
 create_table_descriptive_stats <- function(data) {
   data |>
-  select(where(is.numeric)) |>
-  tidyr::pivot_longer(everything()) |>
-  dplyr::group_by(name) |>
-  dplyr::summarise(across(value, list(mean = mean, sd = sd)))
-    
+    select(where(is.numeric)) |>
+    tidyr::pivot_longer(everything()) |>
+    dplyr::group_by(name) |>
+    dplyr::summarise(across(value, list(mean = mean, sd = sd)))
 }
 # to test the function run
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+```
+
+## Plot of counts
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
 ```
 
