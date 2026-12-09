@@ -89,4 +89,39 @@ fitted_model |>
   mutate(
     model = deparse(model, width.cutoff = 200), .before = everything()
   )
+  
 ```
+
+
+## create a function 
+```{r}
+fit_model <- function(data,model) {
+  subsetted_data <- data |>
+  dplyr::select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x))
+ ))
+  
+  fitted_model <- stats::glm(
+  formula = model,
+  data = transformed_data,
+  family = stats::binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+  )
+}
+```
+
+# code to test if the function workx
+```{r}
+fit_model(targets::tar_read(cv_risk), outcome_death ~ score2_10y)
+```
+
+
+

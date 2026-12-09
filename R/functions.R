@@ -50,3 +50,32 @@ create_plot_counts <- function(data) {
       y = "Count"
     )
 }
+
+#' Create function
+#'
+#' @param data
+#' @param model
+#'
+#' @returns model
+fit_model <- function(data,model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    mutate(
+      across(where(is.numeric), \(x) as.vector(scale(x))
+      ))
+
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+    )
+}
+
