@@ -62,7 +62,7 @@ fit_model <- function(data, model) {
     dplyr::select(all.vars(model))
 
   transformed_data <- subsetted_data |>
-    mutate(
+    dplyr::mutate(
       across(where(is.numeric), \(x) as.vector(scale(x)))
     )
 
@@ -74,7 +74,7 @@ fit_model <- function(data, model) {
 
   fitted_model |>
     broom::tidy(exponentiate = TRUE) |>
-    mutate(
+    dplyr::mutate(
       model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
     )
 }
