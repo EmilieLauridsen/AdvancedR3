@@ -134,3 +134,14 @@ purrr::map(\(model) fit_model(data, model)) |>
 purrr::list_rbind()
 }
 ```
+
+## Extracting info from the formula
+```{r}
+tar_read(model_results) |>
+mutate(
+outcome = word(model, 1),
+predictor = word(model, 3),
+.before = everything()
+)
+```
+
