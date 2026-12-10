@@ -35,11 +35,18 @@ tar_read(plot_counts)
 
 
 ## Results: Table of model estimates
-
 ```{r}
 #| label: tbl-model-results
 #| tbl-cap: "Results of the logistic regression model"
 
 tar_read(model_results) |>
+  dplyr::mutate(across(dplyr::where(is.numeric), \(x) round(x, digits = 2) )) |>
+    dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"),
+    .after = model) |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |>
+  dplyr::select(-term, -statistic, -p.value, -estimate, -std.error, -model) |>
   knitr::kable()
 ```
+
+## 
+
